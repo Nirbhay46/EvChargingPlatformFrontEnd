@@ -1,0 +1,31 @@
+<h1 class="text-3xl font-bold mb-6">My bookings</h1>
+
+@if (loading()) {
+  <div class="text-slate-400">Loading…</div>
+} @else if (bookings().length === 0) {
+  <div class="card text-center text-slate-400">No bookings yet.</div>
+} @else {
+  <div class="space-y-3">
+    @for (b of bookings(); track b.id) {
+      <div class="card flex items-center justify-between" [attr.data-testid]="'booking-row-' + b.id">
+        <div>
+          <div class="text-lg font-semibold">{{ b.stationName }}</div>
+          <div class="text-slate-400 text-sm">
+            {{ b.startTime | date:'medium' }} → {{ b.endTime | date:'shortTime' }}
+          </div>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="font-display text-volt-400">{{ b.estimatedCost }} {{ b.currency }}</div>
+          <span class="badge"
+                [class.badge-ok]="b.status==='CONFIRMED'"
+                [class.badge-warn]="b.status==='PENDING_PAYMENT'"
+                [class.badge-err]="b.status==='CANCELLED' || b.status==='PAYMENT_FAILED'">{{ b.status }}</span>
+          @if (b.status === 'PENDING_PAYMENT' || b.status === 'CONFIRMED') {
+            <button class="btn-ghost text-rose-400" (click)="cancel(b)"
+                    [attr.data-testid]="'cancel-btn-' + b.id">Cancel</button>
+          }
+        </div>
+      </div>
+    }
+  </div>
+}

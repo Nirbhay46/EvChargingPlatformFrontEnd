@@ -1,0 +1,22 @@
+<header class="border-b border-ink-700 bg-ink-900/80 backdrop-blur sticky top-0 z-10">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a routerLink="/stations" class="flex items-center gap-2 font-display text-volt-400 text-xl">
+      <span class="inline-block w-2 h-2 rounded-full bg-lime-400 animate-pulse"></span>
+      EV<span class="text-slate-100">Charge</span>
+    </a>
+    <nav class="flex gap-1 items-center">
+      @if (auth.isLoggedIn()) {
+        <a routerLink="/stations" routerLinkActive="text-volt-400" class="btn-ghost" data-testid="nav-stations">Stations</a>
+        <a routerLink="/bookings" routerLinkActive="text-volt-400" class="btn-ghost" data-testid="nav-bookings">My Bookings</a>
+        <span class="text-slate-400 text-sm px-3">{{ auth.user()?.fullName }}</span>
+        <button class="btn-ghost" (click)="logout()" data-testid="nav-logout">Log out</button>
+      } @else {
+        <a routerLink="/login" class="btn-ghost" data-testid="nav-login">Log in</a>
+        <a routerLink="/register" class="btn-primary" data-testid="nav-register">Sign up</a>
+      }
+    </nav>
+  </div>
+</header>
+<main class="max-w-6xl mx-auto px-6 py-8">
+  <router-outlet />
+</main>

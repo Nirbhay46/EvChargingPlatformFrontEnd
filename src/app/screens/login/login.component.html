@@ -1,0 +1,24 @@
+<div class="max-w-md mx-auto card mt-12">
+  <h1 class="text-3xl font-bold mb-1">Welcome back</h1>
+  <p class="text-slate-400 mb-6">Charge smarter. Book in seconds.</p>
+
+  <form (submit)="$event.preventDefault(); login()">
+    <label class="block mb-1 text-sm text-slate-300">Email</label>
+    <input class="input mb-3" type="email" [(ngModel)]="email" name="email" required data-testid="login-email">
+
+    <label class="block mb-1 text-sm text-slate-300">Password</label>
+    <input class="input mb-4" type="password" [(ngModel)]="password" name="password" required data-testid="login-password">
+
+    @if (error()) {
+      <div class="text-rose-400 text-sm mb-3" data-testid="login-error">{{ error() }}</div>
+    }
+
+    <button class="btn-primary w-full" type="submit" [disabled]="loading()" data-testid="login-submit">
+      {{ loading() ? 'Signing in…' : 'Sign in' }}
+    </button>
+  </form>
+
+  <p class="text-slate-400 text-sm mt-4 text-center">
+    New here? <a class="text-volt-400 hover:underline" routerLink="/register">Create an account</a>
+  </p>
+</div>
